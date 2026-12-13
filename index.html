@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -55,115 +55,37 @@
         <p class="eyebrow" id="work-title">Selected work</p>
       </header>
 
-      <article class="project flagship reveal" id="riverton">
-        <div class="project-meta">
-          <span>Capstone</span>
-          <span>Full-stack functional prototype</span>
-          <span>Python</span>
-        </div>
-        <div class="project-grid">
-          <div class="project-copy">
-            <p class="project-number">Project 01</p>
-            <h3>Riverton Tech Student Services Portal</h3>
-            <p class="project-lead">A student-services portal that brings essential academic workflows into one clear, connected experience.</p>
-            <div class="project-facts">
-              <div>
-                <span>Ownership</span>
-                <p>Independently completed front-end and back-end implementation after the original capstone team was reduced.</p>
-              </div>
-              <div>
-                <span>Core workflows</span>
-                <p>Sign-in, student dashboard, appointment booking, editing, and cancellation.</p>
-              </div>
-              <div>
-                <span>Validation</span>
-                <p>Integrated components, resolved errors, and tested end-to-end application behavior.</p>
-              </div>
-            </div>
-            <ul class="stack-list" aria-label="Riverton technology">
-              <li>Python</li>
-              <li>Visual Studio Code</li>
-              <li>AI-assisted development</li>
-            </ul>
+      <div class="project-list">
+        <a class="project-row reveal" href="riverton-demo/" aria-label="Open the Riverton Tech Student Services Portal demo">
+          <span class="project-index">(01)</span>
+          <div class="project-summary">
+            <h2>Riverton Tech</h2>
+            <p>A student-services portal that brings sign-in, appointment booking, editing, and cancellation into one connected experience.</p>
           </div>
-          <figure class="project-screenshot">
-            <img src="assets/riverton-dashboard-booked.webp" alt="Riverton Tech dashboard showing available advising times and a confirmed appointment with reschedule and cancel actions" width="1891" height="1835" loading="lazy">
-            <figcaption><span>Riverton Tech</span><span>Student appointment portal</span></figcaption>
-          </figure>
-        </div>
-      </article>
+          <span class="project-type">Full-stack prototype / Python</span>
+          <span class="project-arrow" aria-hidden="true">↗</span>
+        </a>
 
-      <article class="project reveal" id="campus-pulse">
-        <div class="project-meta">
-          <span>Analytics dashboard</span>
-          <span>Functional prototype</span>
-          <span>Python</span>
-        </div>
-        <div class="project-grid project-grid-reverse">
-          <div class="project-copy">
-            <p class="project-number">Project 02</p>
-            <h3>CampusPulse Student Success Analytics</h3>
-            <p class="project-lead">An interactive dashboard designed to help academic teams identify student needs and act on the right information quickly.</p>
-            <div class="project-facts">
-              <div>
-                <span>Information design</span>
-                <p>Presented GPA, attendance, advising sessions, and academic-risk indicators through charts and summary metrics.</p>
-              </div>
-              <div>
-                <span>Interaction</span>
-                <p>Implemented student search, searchable records, and risk-level filters.</p>
-              </div>
-              <div>
-                <span>Testing</span>
-                <p>Checked data displays and user interactions for consistent functional behavior.</p>
-              </div>
-            </div>
-            <ul class="stack-list" aria-label="CampusPulse technology">
-              <li>Python</li>
-              <li>Visual Studio Code</li>
-              <li>AI-assisted development</li>
-            </ul>
+        <a class="project-row reveal" href="campuspulse-demo/" aria-label="Open the CampusPulse Student Success Analytics demo">
+          <span class="project-index">(02)</span>
+          <div class="project-summary">
+            <h2>CampusPulse</h2>
+            <p>An interactive dashboard that helps academic teams review student performance, search records, and filter academic risk.</p>
           </div>
-          <figure class="project-screenshot">
-            <img src="assets/campuspulse-dashboard.webp" alt="CampusPulse dashboard with GPA and attendance charts, summary metrics, student search, and academic risk filters" width="1884" height="1117" loading="lazy">
-            <figcaption><span>CampusPulse</span><span>Student Success Analytics</span></figcaption>
-          </figure>
-        </div>
-      </article>
+          <span class="project-type">Analytics dashboard / Python</span>
+          <span class="project-arrow" aria-hidden="true">↗</span>
+        </a>
 
-      <article class="project reveal" id="focus-flow">
-        <div class="project-meta">
-          <span>Productivity dashboard</span>
-          <span>Focused utility</span>
-          <span>Python</span>
-        </div>
-        <div class="project-grid">
-          <div class="project-copy">
-            <p class="project-number">Project 03</p>
-            <h3>FocusFlow</h3>
-            <p class="project-lead">A simple focus dashboard for planning today’s priorities, starting a work session, and tracking daily progress.</p>
-            <div class="project-facts">
-              <div>
-                <span>Product focus</span>
-                <p>Reduced the daily planning experience to three essential actions: prioritize, focus, and review progress.</p>
-              </div>
-              <div>
-                <span>Interface goal</span>
-                <p>Kept the dashboard calm and direct so the tool supports attention instead of competing for it.</p>
-              </div>
-            </div>
-            <ul class="stack-list" aria-label="FocusFlow technology">
-              <li>Python</li>
-              <li>Visual Studio Code</li>
-              <li>AI-assisted development</li>
-            </ul>
+        <a class="project-row reveal" href="focusflow-demo/" aria-label="Open the FocusFlow demo">
+          <span class="project-index">(03)</span>
+          <div class="project-summary">
+            <h2>FocusFlow</h2>
+            <p>A focused productivity dashboard for choosing priorities, running a work session, checking energy, and reviewing progress.</p>
           </div>
-          <figure class="project-screenshot">
-            <img src="assets/focusflow-dashboard.webp" alt="FocusFlow dashboard with priorities, focus timer, energy check-in, and daily progress" width="1884" height="1361" loading="lazy">
-            <figcaption><span>FocusFlow</span><span>Daily focus dashboard</span></figcaption>
-          </figure>
-        </div>
-      </article>
+          <span class="project-type">Productivity utility / JavaScript</span>
+          <span class="project-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
     </section>
 
     <section class="process section-shell reveal" aria-labelledby="process-title">
