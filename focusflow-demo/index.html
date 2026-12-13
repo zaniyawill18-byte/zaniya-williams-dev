@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow</title>
+    <meta name="description" content="Interactive FocusFlow task and focus timer demonstration.">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <main class="app-shell">
+        <nav class="demo-nav" aria-label="Demo navigation">
+            <a href="../#focus-flow">Back to portfolio</a>
+            <span>Interactive project demo</span>
+        </nav>
+        <!-- This section explains what the practice app is for. -->
+        <header class="top-bar">
+            <p class="eyebrow">FocusFlow</p>
+            <h1>Decide what matters. Focus on one thing at a time.</h1>
+            <p class="subtitle">
+                A simple dashboard for checking today's tasks, starting a focus timer,
+                and tracking progress.
+            </p>
+            <p class="demo-note">Practice project. Changes reset when the page is refreshed.</p>
+        </header>
+
+        <!-- JavaScript updates these numbers when the user interacts with the page. -->
+        <section class="metrics-grid" aria-label="Daily focus summary">
+            <article class="metric-card">
+                <p>Session Length</p>
+                <h2>25 min</h2>
+                <span>Focus timer</span>
+            </article>
+
+            <article class="metric-card">
+                <p>Tasks Done</p>
+                <h2 id="tasksDone">2/4</h2>
+                <span>Daily progress</span>
+            </article>
+
+            <article class="metric-card">
+                <p>Energy Level</p>
+                <h2 id="energyText">Good</h2>
+                <span>Current check-in</span>
+            </article>
+
+            <article class="metric-card">
+                <p>Daily Progress</p>
+                <h2 id="progressPercent">50%</h2>
+                <span>Tasks completed</span>
+            </article>
+        </section>
+
+        <section class="workflow-grid">
+            <!-- These checkboxes let the user practice updating a task list. -->
+            <section class="card tasks-card">
+                <div class="card-header">
+                    <div>
+                        <p class="card-label">Today's Priorities</p>
+                        <h2>Choose your next task.</h2>
+                    </div>
+                    <span class="pill">4 tasks</span>
+                </div>
+
+                <div class="task-list">
+                    <label class="task-item done">
+                        <input type="checkbox" class="task-check" checked>
+                        <span>
+                            <strong>Finish portfolio project</strong>
+                            <small>High priority, 45 minutes</small>
+                        </span>
+                    </label>
+
+                    <label class="task-item done">
+                        <input type="checkbox" class="task-check" checked>
+                        <span>
+                            <strong>Review resume bullets</strong>
+                            <small>Medium priority, 30 minutes</small>
+                        </span>
+                    </label>
+
+                    <label class="task-item">
+                        <input type="checkbox" class="task-check">
+                        <span>
+                            <strong>Apply to three roles</strong>
+                            <small>Career goal, 1 hour</small>
+                        </span>
+                    </label>
+
+                    <label class="task-item">
+                        <input type="checkbox" class="task-check">
+                        <span>
+                            <strong>Practice interview answers</strong>
+                            <small>Career preparation, 30 minutes</small>
+                        </span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- This timer can start, pause, continue, and reset. -->
+            <section class="card timer-card">
+                <p class="card-label">Focus Timer</p>
+                <div id="timerCircle" class="timer-circle">
+                    <h2 id="timerDisplay" aria-live="polite">25:00</h2>
+                    <p id="timerMode">Ready</p>
+                </div>
+                <div class="timer-actions">
+                    <button id="startTimerButton" class="primary-button" type="button">Start</button>
+                    <button id="resetTimerButton" class="secondary-button" type="button">Reset</button>
+                </div>
+            </section>
+
+            <!-- The message changes when a different energy level is selected. -->
+            <section class="card energy-card">
+                <p class="card-label">Energy Check-In</p>
+                <h2>How much can you realistically handle?</h2>
+
+                <div class="energy-grid" role="group" aria-label="Choose an energy level">
+                    <button class="energy-button" type="button" data-energy="Low">Low</button>
+                    <button class="energy-button selected" type="button" data-energy="Good">Good</button>
+                    <button class="energy-button" type="button" data-energy="High">High</button>
+                </div>
+
+                <p id="energyMessage" class="helper-text" aria-live="polite">
+                    Good energy: choose one priority and complete a full focus block.
+                </p>
+            </section>
+
+            <!-- This section explains the task progress in more detail. -->
+            <section class="card progress-card">
+                <p class="card-label">Daily Progress</p>
+                <h2 id="progressTitle">You're 50% complete.</h2>
+
+                <div class="progress-row">
+                    <span>Tasks completed</span>
+                    <strong id="tasksCompleted">2</strong>
+                </div>
+
+                <div class="progress-row">
+                    <span>Tasks remaining</span>
+                    <strong id="tasksRemaining">2</strong>
+                </div>
+
+                <div class="progress-track" aria-hidden="true">
+                    <div id="progressFill"></div>
+                </div>
+            </section>
+        </section>
+    </main>
+</body>
+</html>

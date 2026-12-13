@@ -1,0 +1,380 @@
+/* These colors are reused throughout the dashboard. */
+:root {
+    --page-background: #050807;
+    --shell-background: #07110f;
+    --card-background: #0c1916;
+    --card-hover: #10231f;
+    --mint: #b8f2e6;
+    --mint-bright: #d7fff7;
+    --main-text: #f5fffc;
+    --quiet-text: #9ecdc4;
+    --border: rgba(184, 242, 230, 0.18);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--page-background);
+    color: var(--main-text);
+    font-family: Arial, sans-serif;
+    padding: 24px;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--mint-bright);
+    outline-offset: 3px;
+}
+
+.app-shell {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    background: var(--shell-background);
+    padding: 28px;
+}
+
+.demo-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--quiet-text);
+    font-size: 14px;
+}
+
+.demo-nav a {
+    color: var(--mint);
+    text-underline-offset: 4px;
+}
+
+/* This is the large introduction at the top of the app. */
+.top-bar {
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: #0b1714;
+    padding: 32px;
+}
+
+.eyebrow,
+.card-label {
+    margin-bottom: 10px;
+    color: var(--mint);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.top-bar h1 {
+    max-width: 760px;
+    font-size: clamp(38px, 6vw, 58px);
+    line-height: 1.05;
+}
+
+.subtitle {
+    max-width: 680px;
+    margin-top: 14px;
+    color: var(--quiet-text);
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.demo-note {
+    margin-top: 16px;
+    color: var(--quiet-text);
+    font-size: 13px;
+}
+
+/* The four cards summarize the current page state. */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.metric-card,
+.card {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--card-background);
+    padding: 22px;
+}
+
+.metric-card p {
+    margin-bottom: 8px;
+    color: var(--quiet-text);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.metric-card h2 {
+    margin-bottom: 6px;
+    font-size: 32px;
+}
+
+.metric-card span {
+    color: var(--quiet-text);
+    font-size: 13px;
+}
+
+/* The main tools are arranged in two columns on larger screens. */
+.workflow-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 20px;
+}
+
+.card h2 {
+    font-size: 22px;
+    line-height: 1.3;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.pill {
+    height: fit-content;
+    border-radius: 999px;
+    background: var(--mint);
+    color: #04110e;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Each task is also a label, so clicking the row checks the box. */
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    border: 1px solid rgba(184, 242, 230, 0.1);
+    border-radius: 14px;
+    background: var(--card-hover);
+    padding: 15px;
+    cursor: pointer;
+}
+
+.task-item:hover {
+    border-color: rgba(184, 242, 230, 0.4);
+}
+
+.task-item.done {
+    background: rgba(184, 242, 230, 0.08);
+}
+
+.task-item.done strong {
+    color: var(--quiet-text);
+    text-decoration: line-through;
+}
+
+.task-item input {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    accent-color: var(--mint);
+}
+
+.task-item strong,
+.task-item small {
+    display: block;
+}
+
+.task-item strong {
+    margin-bottom: 5px;
+}
+
+.task-item small {
+    color: var(--quiet-text);
+    font-size: 14px;
+}
+
+/* The timer circle changes slightly while the countdown is active. */
+.timer-card {
+    display: flex;
+    min-height: 340px;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+.timer-circle {
+    display: flex;
+    width: 170px;
+    height: 170px;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    margin: 6px auto 22px;
+    border: 6px solid var(--mint);
+    border-radius: 50%;
+}
+
+.timer-circle.active {
+    box-shadow: 0 0 28px rgba(184, 242, 230, 0.25);
+}
+
+.timer-circle h2 {
+    font-size: 38px;
+}
+
+.timer-circle p {
+    margin-top: 6px;
+    color: var(--quiet-text);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.timer-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.primary-button,
+.secondary-button,
+.energy-button {
+    border: 0;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.primary-button {
+    border-radius: 999px;
+    background: var(--mint);
+    color: #04110e;
+    padding: 13px 24px;
+}
+
+.primary-button:hover {
+    background: var(--mint-bright);
+}
+
+.secondary-button {
+    background: transparent;
+    color: var(--mint);
+    padding: 10px;
+}
+
+/* These buttons update the energy message and summary card. */
+.energy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.energy-button {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card-hover);
+    color: var(--main-text);
+    padding: 13px;
+}
+
+.energy-button:hover,
+.energy-button.selected {
+    background: var(--mint);
+    color: #04110e;
+}
+
+.helper-text {
+    color: var(--quiet-text);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* This card gives a second view of the task calculations. */
+.progress-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(184, 242, 230, 0.1);
+    padding: 12px 0;
+}
+
+.progress-row span {
+    color: var(--quiet-text);
+}
+
+.progress-track {
+    height: 10px;
+    margin-top: 18px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(184, 242, 230, 0.1);
+}
+
+#progressFill {
+    width: 50%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--mint);
+    transition: width 0.25s ease;
+}
+
+/* The layout stacks when the screen becomes narrow. */
+@media (max-width: 900px) {
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .workflow-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    body {
+        padding: 10px;
+    }
+
+    .app-shell {
+        border-radius: 20px;
+        padding: 14px;
+    }
+
+    .top-bar {
+        padding: 24px;
+    }
+
+    .metrics-grid,
+    .energy-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .demo-nav span {
+        display: none;
+    }
+}
