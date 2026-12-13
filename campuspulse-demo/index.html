@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive CampusPulse student analytics demonstration using fictional data.">
+    <title>CampusPulse Analytics Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <main class="dashboard">
+        <nav class="demo-nav" aria-label="Demo navigation">
+            <a href="../#campus-pulse">Back to portfolio</a>
+            <span>Interactive project demo</span>
+        </nav>
+
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">CampusPulse</p>
+                <h1>Student Success Analytics</h1>
+                <p class="subtitle">A practice dashboard for reviewing GPA, attendance, and academic risk.</p>
+            </div>
+            <button id="printButton" class="print-button" type="button">Print Report</button>
+        </header>
+
+        <p class="demo-note">This project uses fictional student data for demonstration purposes.</p>
+
+        <section class="cards" aria-label="Student summary">
+            <article class="card">
+                <p>Total Students</p>
+                <h2>5</h2>
+            </article>
+            <article class="card">
+                <p>High Risk</p>
+                <h2>1</h2>
+            </article>
+            <article class="card">
+                <p>Average GPA</p>
+                <h2>3.1</h2>
+            </article>
+            <article class="card">
+                <p>Average Attendance</p>
+                <h2>81%</h2>
+            </article>
+        </section>
+
+        <section class="charts-grid" aria-label="Student charts">
+            <article class="chart-card">
+                <h2>GPA Overview</h2>
+                <div class="chart-area"><canvas id="gpaChart"></canvas></div>
+            </article>
+            <article class="chart-card">
+                <h2>Attendance Overview</h2>
+                <div class="chart-area"><canvas id="attendanceChart"></canvas></div>
+            </article>
+        </section>
+
+        <section class="table-card">
+            <div class="table-header">
+                <div>
+                    <p class="eyebrow">Student Data</p>
+                    <h2>Student Records</h2>
+                </div>
+                <div class="table-controls">
+                    <label>
+                        <span class="sr-only">Search students</span>
+                        <input type="search" id="searchInput" placeholder="Search name or major">
+                    </label>
+                    <label>
+                        <span class="sr-only">Filter by risk level</span>
+                        <select id="riskFilter">
+                            <option value="All">All Risk Levels</option>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Major</th>
+                            <th>GPA</th>
+                            <th>Attendance</th>
+                            <th>Risk Level</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="student-row" tabindex="0" data-name="Maya Thompson" data-major="Computer Science" data-gpa="3.7" data-attendance="92%" data-risk="Low">
+                            <td>Maya Thompson</td><td>Computer Science</td><td>3.7</td><td>92%</td><td><span class="risk low">Low</span></td>
+                        </tr>
+                        <tr class="student-row" tabindex="0" data-name="Marcus Johnson" data-major="Information Technology" data-gpa="2.4" data-attendance="68%" data-risk="High">
+                            <td>Marcus Johnson</td><td>Information Technology</td><td>2.4</td><td>68%</td><td><span class="risk high">High</span></td>
+                        </tr>
+                        <tr class="student-row" tabindex="0" data-name="Aaliyah Brown" data-major="Cybersecurity" data-gpa="3.1" data-attendance="80%" data-risk="Medium">
+                            <td>Aaliyah Brown</td><td>Cybersecurity</td><td>3.1</td><td>80%</td><td><span class="risk medium">Medium</span></td>
+                        </tr>
+                        <tr class="student-row" tabindex="0" data-name="Jordan Smith" data-major="Software Engineering" data-gpa="3.5" data-attendance="88%" data-risk="Low">
+                            <td>Jordan Smith</td><td>Software Engineering</td><td>3.5</td><td>88%</td><td><span class="risk low">Low</span></td>
+                        </tr>
+                        <tr class="student-row" tabindex="0" data-name="Elena Garcia" data-major="Data Analytics" data-gpa="2.8" data-attendance="76%" data-risk="Medium">
+                            <td>Elena Garcia</td><td>Data Analytics</td><td>2.8</td><td>76%</td><td><span class="risk medium">Medium</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p id="noResults" class="no-results" hidden>No students match those filters.</p>
+        </section>
+    </main>
+
+    <div id="studentModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalName" hidden>
+        <div class="modal-content">
+            <button id="closeModal" class="close-button" type="button" aria-label="Close student details">X</button>
+            <p class="eyebrow">Student Details</p>
+            <h2 id="modalName">Student Name</h2>
+            <p id="modalMajor">Major</p>
+            <div class="modal-stats">
+                <div><p>GPA</p><h3 id="modalGpa">0.0</h3></div>
+                <div><p>Attendance</p><h3 id="modalAttendance">0%</h3></div>
+                <div><p>Risk Level</p><h3 id="modalRisk">Low</h3></div>
+            </div>
+            <p class="notes">This sample profile shows how an advisor could review a student's basic progress.</p>
+        </div>
+    </div>
+
+    <script id="studentData" type="application/json">
+        [
+            {"name":"Maya Thompson","major":"Computer Science","gpa":3.7,"attendance":92,"risk":"Low"},
+            {"name":"Marcus Johnson","major":"Information Technology","gpa":2.4,"attendance":68,"risk":"High"},
+            {"name":"Aaliyah Brown","major":"Cybersecurity","gpa":3.1,"attendance":80,"risk":"Medium"},
+            {"name":"Jordan Smith","major":"Software Engineering","gpa":3.5,"attendance":88,"risk":"Low"},
+            {"name":"Elena Garcia","major":"Data Analytics","gpa":2.8,"attendance":76,"risk":"Medium"}
+        ]
+    </script>
+</body>
+</html>
