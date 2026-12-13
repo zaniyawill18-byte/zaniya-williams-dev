@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive portfolio demo of the Riverton Tech student appointment portal.">
+  <title>Riverton Tech Appointment Portal Demo</title>
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../">Riverton Tech Student Services</a>
+    <button class="quiet-button" id="reset-demo" type="button">Reset demo</button>
+  </header>
+
+  <main class="page-shell">
+    <aside class="demo-note" aria-label="Demo information">
+      <strong>Interactive portfolio demo</strong>
+      <span>This page uses sample information and resets when refreshed.</span>
+    </aside>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Student Services Portal</p>
+        <h1>Welcome, Jordan</h1>
+        <p>Book an academic advising session or update an existing appointment.</p>
+      </div>
+      <div class="stat-card">
+        <strong id="appointment-count">0</strong>
+        <span>upcoming appointment</span>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <div class="card">
+        <div class="section-heading">
+          <p class="eyebrow">Available times</p>
+          <h2 id="booking-title">Book an advising session</h2>
+        </div>
+
+        <form id="booking-form">
+          <fieldset class="slot-list">
+            <legend class="sr-only">Choose an appointment time</legend>
+
+            <label class="slot-option" data-slot="Monday, January 11|10:00 AM">
+              <input type="radio" name="slot" value="Monday, January 11|10:00 AM" checked>
+              <span><strong>Monday, January 11</strong><small>10:00 AM</small></span>
+              <span class="status available">Available</span>
+            </label>
+
+            <label class="slot-option" data-slot="Wednesday, January 13|11:00 AM">
+              <input type="radio" name="slot" value="Wednesday, January 13|11:00 AM">
+              <span><strong>Wednesday, January 13</strong><small>11:00 AM</small></span>
+              <span class="status available">Available</span>
+            </label>
+
+            <label class="slot-option" data-slot="Friday, January 15|2:00 PM">
+              <input type="radio" name="slot" value="Friday, January 15|2:00 PM">
+              <span><strong>Friday, January 15</strong><small>2:00 PM</small></span>
+              <span class="status available">Available</span>
+            </label>
+          </fieldset>
+
+          <button class="primary-button" id="booking-button" type="submit">Confirm appointment</button>
+        </form>
+
+        <p class="message" id="message" role="status" aria-live="polite"></p>
+      </div>
+
+      <aside class="card">
+        <div class="section-heading">
+          <p class="eyebrow">Your schedule</p>
+          <h2>Appointments</h2>
+        </div>
+
+        <div class="empty-state" id="empty-state">
+          <h3>No appointments yet</h3>
+          <p>Your booked session will appear here.</p>
+        </div>
+
+        <article class="appointment-item" id="appointment-card" hidden>
+          <span class="status">Academic advising</span>
+          <h3 id="appointment-date"></h3>
+          <p id="appointment-time"></p>
+          <div class="appointment-actions">
+            <button class="secondary-button" id="reschedule-button" type="button">Reschedule</button>
+            <button class="danger-button" id="cancel-button" type="button">Cancel</button>
+          </div>
+        </article>
+      </aside>
+    </section>
+
+    <a class="back-link" href="../#riverton">Return to portfolio</a>
+  </main>
+</body>
+</html>
