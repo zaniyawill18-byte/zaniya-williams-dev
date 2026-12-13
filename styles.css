@@ -119,3 +119,14 @@ footer{display:flex;align-items:center;justify-content:space-between;min-height:
 }
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero:after{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+
+
+.project-links{
+  margin-top:28px;
+}
+
+.project-links .text-link{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+}
