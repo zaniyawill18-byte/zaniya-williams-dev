@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07090c">
-  <meta name="description" content="Zaniya Williams, a UX Design graduate building software engineering skills through functional Python, Flask, and front-end projects.">
-  <title>Zaniya Williams | Software Engineering Portfolio</title>
+  <meta name="description" content="Zaniya Williams, a UX Design graduate building front-end development skills through clear, functional web projects.">
+  <title>Zaniya Williams | Front-End Development Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -29,72 +29,84 @@
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-meta">
         <span>UX Design Graduate</span>
-        <span>Software Engineering</span>
+        <span>Front-End Development</span>
       </div>
       <div class="hero-copy">
-        <p class="eyebrow">Software Engineering Portfolio</p>
-        <h1 id="hero-title">Clear, functional software experiences.</h1>
+        <p class="eyebrow">Front-End Development Portfolio</p>
+        <h1 id="hero-title">Clear, functional web experiences.</h1>
       </div>
       <div class="hero-intro">
-        <p>I’m a UX Design graduate with an A.A.S. in Computer Programming, building practical software engineering skills through Python, Flask, testing, and front-end projects.</p>
+        <p>I’m a UX Design graduate with a foundation in computer programming, building functional web projects as I grow my front-end development skills.</p>
         <a class="text-link" href="#work">Explore selected work</a>
       </div>
     </section>
 
     <section class="capability-strip" aria-label="Core capabilities">
       <span>UX-informed interfaces</span>
-      <span>Python and Flask</span>
-      <span>Database foundations</span>
+      <span>Functional prototyping</span>
+      <span>Front-end foundations</span>
       <span>Testing and debugging</span>
       <span>AI-assisted development</span>
     </section>
 
     <section class="work section-shell" id="work" aria-labelledby="work-title">
       <header class="section-heading reveal">
-        <p class="eyebrow">Selected work</p>
-        <h2 id="work-title">Three projects. Three different problems to solve.</h2>
+        <p class="eyebrow" id="work-title">Selected work</p>
       </header>
 
       <article class="project flagship reveal" id="riverton">
         <div class="project-meta">
           <span>Capstone</span>
-          <span>Full-stack capstone application</span>
+          <span>Full-stack functional prototype</span>
           <span>Python</span>
         </div>
         <div class="project-grid">
           <div class="project-copy">
             <p class="project-number">Project 01</p>
             <h3>Riverton Tech Student Services Portal</h3>
-            <p class="project-lead">A Flask application that lets students create accounts and book, reschedule, or cancel academic advising appointments.</p>
+            <p class="project-lead">A student-services portal that brings essential academic workflows into one clear, connected experience.</p>
             <div class="project-facts">
               <div>
                 <span>Ownership</span>
-                <p>Completed the application independently after my original capstone team was unable to finish the project.</p>
+                <p>Independently completed front-end and back-end implementation after the original capstone team was reduced.</p>
               </div>
               <div>
-                <span>Application logic</span>
-                <p>Built account access, appointment booking, rescheduling, cancellation, and protections against duplicate bookings.</p>
+                <span>Core workflows</span>
+                <p>Sign-in, student dashboard, appointment booking, editing, and cancellation.</p>
               </div>
               <div>
-                <span>Testing</span>
-                <p>Created four Pytest tests covering registration, login, booking, duplicate prevention, rescheduling, and cancellation.</p>
+                <span>Validation</span>
+                <p>Integrated components, resolved errors, and tested end-to-end application behavior.</p>
               </div>
             </div>
             <ul class="stack-list" aria-label="Riverton technology">
               <li>Python</li>
-              <li>Flask</li>
-              <li>SQLAlchemy</li>
-              <li>SQLite</li>
-              <li>Pytest</li>
-              <li>HTML and CSS</li>
+              <li>Visual Studio Code</li>
+              <li>AI-assisted development</li>
             </ul>
-            <div class="project-links">
-              <a class="text-link" href="riverton-demo/">Open live demo</a>
-            </div>
           </div>
-          <figure class="project-screenshot">
-            <img src="assets/riverton-dashboard-booked.webp" alt="Riverton Tech dashboard showing available advising times and a confirmed appointment with reschedule and cancel actions" width="1891" height="1835" loading="lazy">
-            <figcaption><span>Riverton Tech</span><span>Student appointment portal</span></figcaption>
+          <figure class="project-gallery" data-gallery aria-label="Riverton Tech application screens">
+            <button class="gallery-stage" type="button" data-gallery-next aria-label="Show next Riverton Tech screen">
+              <img src="assets/riverton-login.webp" alt="Riverton Tech student portal sign-in screen" width="1890" height="1054" data-gallery-image>
+            </button>
+            <figcaption>
+              <span data-gallery-caption>01 / Sign-in</span>
+              <span>Click image to continue</span>
+            </figcaption>
+            <div class="gallery-thumbnails" role="group" aria-label="Choose a Riverton Tech screen">
+              <button class="active" type="button" data-src="assets/riverton-login.webp" data-alt="Riverton Tech student portal sign-in screen" data-caption="01 / Sign-in" aria-label="Show sign-in screen" aria-pressed="true">
+                <img src="assets/riverton-login.webp" alt="" width="1890" height="1054">
+              </button>
+              <button type="button" data-src="assets/riverton-dashboard-empty.webp" data-alt="Riverton Tech dashboard before an appointment is booked" data-caption="02 / Student dashboard" aria-label="Show student dashboard" aria-pressed="false">
+                <img src="assets/riverton-dashboard-empty.webp" alt="" width="1888" height="1721">
+              </button>
+              <button type="button" data-src="assets/riverton-dashboard-booked.webp" data-alt="Riverton Tech dashboard showing a confirmed academic advising appointment" data-caption="03 / Appointment booked" aria-label="Show booked appointment screen" aria-pressed="false">
+                <img src="assets/riverton-dashboard-booked.webp" alt="" width="1891" height="1835">
+              </button>
+              <button type="button" data-src="assets/riverton-edit-appointment.webp" data-alt="Riverton Tech interface for selecting a new appointment time" data-caption="04 / Edit appointment" aria-label="Show edit appointment screen" aria-pressed="false">
+                <img src="assets/riverton-edit-appointment.webp" alt="" width="1888" height="1016">
+              </button>
+            </div>
           </figure>
         </div>
       </article>
@@ -113,27 +125,22 @@
             <div class="project-facts">
               <div>
                 <span>Information design</span>
-                <p>Presented fictional GPA, attendance, and academic risk data through summary cards and two charts.</p>
+                <p>Presented GPA, attendance, advising sessions, and academic-risk indicators through charts and summary metrics.</p>
               </div>
               <div>
                 <span>Interaction</span>
-                <p>Implemented search by name or major, risk-level filters, student detail popups, and a printable report.</p>
+                <p>Implemented student search, searchable records, and risk-level filters.</p>
               </div>
               <div>
                 <span>Testing</span>
-                <p>Added two Pytest tests for the Flask dashboard page and summary calculations.</p>
+                <p>Checked data displays and user interactions for consistent functional behavior.</p>
               </div>
             </div>
             <ul class="stack-list" aria-label="CampusPulse technology">
               <li>Python</li>
-              <li>Flask</li>
-              <li>JavaScript</li>
-              <li>Chart.js</li>
-              <li>HTML and CSS</li>
+              <li>Visual Studio Code</li>
+              <li>AI-assisted development</li>
             </ul>
-            <div class="project-links">
-              <a class="text-link" href="campuspulse-demo/">Open live demo</a>
-            </div>
           </div>
           <figure class="project-screenshot">
             <img src="assets/campuspulse-dashboard.webp" alt="CampusPulse dashboard with GPA and attendance charts, summary metrics, student search, and academic risk filters" width="1884" height="1117" loading="lazy">
@@ -156,27 +163,18 @@
             <div class="project-facts">
               <div>
                 <span>Product focus</span>
-                <p>Combined a task checklist, focus timer, energy check-in, and progress summary in one simple dashboard.</p>
+                <p>Reduced the daily planning experience to three essential actions: prioritize, focus, and review progress.</p>
               </div>
               <div>
-                <span>Interaction</span>
-                <p>Implemented task calculations, timer controls, progress updates, and energy-based suggestions with JavaScript.</p>
-              </div>
-              <div>
-                <span>Testing</span>
-                <p>Added a Pytest check that confirms the Flask route loads the FocusFlow dashboard successfully.</p>
+                <span>Interface goal</span>
+                <p>Kept the dashboard calm and direct so the tool supports attention instead of competing for it.</p>
               </div>
             </div>
             <ul class="stack-list" aria-label="FocusFlow technology">
               <li>Python</li>
-              <li>Flask</li>
-              <li>JavaScript</li>
-              <li>HTML and CSS</li>
-              <li>Pytest</li>
+              <li>Visual Studio Code</li>
+              <li>AI-assisted development</li>
             </ul>
-            <div class="project-links">
-              <a class="text-link" href="focusflow-demo/">Open live demo</a>
-            </div>
           </div>
           <figure class="project-screenshot">
             <img src="assets/focusflow-dashboard.webp" alt="FocusFlow dashboard with priorities, focus timer, energy check-in, and daily progress" width="1884" height="1361" loading="lazy">
@@ -200,11 +198,11 @@
     <section class="about section-shell reveal" id="about" aria-labelledby="about-title">
       <div>
         <p class="eyebrow">About</p>
-        <h2 id="about-title">Bringing a UX perspective to software engineering.</h2>
+        <h2 id="about-title">Bringing a UX perspective to front-end development.</h2>
       </div>
       <div class="about-copy">
-        <p>I’m Zaniya Williams, a UX Design graduate with an A.A.S. in Computer Programming who is pursuing entry-level software engineering opportunities. I enjoy turning workflows and ideas into clear, functional applications.</p>
-        <p>My projects show how I’m building that bridge by practicing Python and front-end implementation, working with databases, testing application behavior, and using AI-assisted workflows to learn, debug, and iterate responsibly.</p>
+        <p>I’m Zaniya Williams, a UX Design graduate with an A.A.S. in Computer Programming and a growing interest in front-end development. I enjoy turning workflows and ideas into clear, functional interfaces.</p>
+        <p>My projects show how I’m building that bridge: practicing implementation, testing interface behavior, and using AI-assisted workflows to learn, debug, and iterate responsibly.</p>
         <div class="about-links">
           <a href="mailto:zaniyawill18@gmail.com">Email</a>
           <a href="https://www.linkedin.com/in/zaniya-williams-658047235" target="_blank" rel="noreferrer">LinkedIn</a>
